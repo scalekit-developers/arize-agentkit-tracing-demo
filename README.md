@@ -1,6 +1,6 @@
-# Arize Phoenix + Scalekit AgentKit — Tracing Demo
+# Arize Phoenix + Scalekit — Tracing Demo
 
-A focused Next.js demo that puts **Scalekit AgentKit tool executions and OpenAI (or LiteLLM) LLM calls into a single [Arize Phoenix](https://arize.com/docs/phoenix) trace** — so you can see what an agent actually did, including when a tool failed and the model claimed it succeeded.
+A focused Next.js demo that puts **Scalekit tool executions and OpenAI (or LiteLLM) LLM calls into a single [Arize Phoenix](https://arize.com/docs/phoenix) trace** — so you can see what an agent actually did, including when a tool failed and the model claimed it succeeded.
 
 Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
 
@@ -17,7 +17,7 @@ The integration surface is one file — [`lib/traced-tools.ts`](lib/traced-tools
 
 ## Who this is for
 
-- You’re building agents with **Scalekit AgentKit** and want **LLM observability** in Arize Phoenix.
+- You’re building agents with **Scalekit** and want **LLM observability** in Arize Phoenix.
 - You want a **runnable** Next.js app, not a blog post: install, set env, `npm run verify`, `npm run dev`.
 - You care about the difference between “the model requested a tool” and “the tool actually ran and returned X.”
 
@@ -81,8 +81,8 @@ A server-side integration (Scalekit emitting spans itself) has to propagate `tra
 |---|---|
 | AgentKit overview | [docs.scalekit.com/agentkit/overview](https://docs.scalekit.com/agentkit/overview.md) |
 | Authorize a user | [Authorize](https://docs.scalekit.com/agentkit/tools/authorize.md) |
-| Execute tools | [Tools](https://docs.scalekit.com/agentkit/tools/execute.md) |
-| Scalekit Node SDK | [Node.js SDK](https://docs.scalekit.com/dev-kit/sdks/nodejs/) |
+| Execute tools | [Tools](https://docs.scalekit.com/agentkit/tools/scalekit-optimized-tools.md) |
+| Scalekit Node SDK | [Node.js SDK](https://docs.scalekit.com/dev-kit/sdks/) |
 | Arize Phoenix tracing | [Arize Phoenix docs](https://arize.com/docs/phoenix) |
 
 ---
@@ -142,7 +142,7 @@ Open [http://localhost:3000](http://localhost:3000), type a request that needs a
 
 ### Scalekit
 
-- **Dashboard → Developers → API credentials** for `SCALEKIT_ENV_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`
+- **Dashboard → Developers → API credentials** for `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`
 - **Dashboard → AgentKit → Connected Accounts** for `TEST_IDENTIFIER` — copy the Identifier of any connection showing **Active**
 
 This demo is **connector-agnostic**. It discovers tools for your identifier and hands whatever comes back to the model. GitHub, Gmail, Slack, Calendar — no code change.
@@ -268,7 +268,7 @@ For the same reason, `lib/scalekit.ts` logs the first tool definition it sees on
 |---|---|
 | [litellm-agentkit-inbox-triage](https://github.com/scalekit-developers/litellm-agentkit-inbox-triage) | LiteLLM routing + AgentKit inbox triage |
 | [fastrouter-scalekit-demo](https://github.com/scalekit-developers/fastrouter-scalekit-demo) | FastRouter + AgentKit tool loop |
-| [vercel-ai-agent-toolkit](https://github.com/scalekit-developers/vercel-ai-agent-toolkit) | Vercel AI SDK + Agent Auth patterns |
+| [vercel-ai-agent-toolkit](https://github.com/scalekit-developers/vercel-ai-agent-toolkit) | Vercel AI SDK + Scalekit patterns |
 | [vapi-scalekit-voice-demo](https://github.com/scalekit-developers/vapi-scalekit-voice-demo) | Voice + AgentKit tools |
 
 ---

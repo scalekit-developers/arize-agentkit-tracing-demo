@@ -14,17 +14,17 @@ let client: ScalekitClient | undefined;
 
 export function getScalekit(): ScalekitClient {
   if (!client) {
-    const { SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET } =
+    const { SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET } =
       process.env;
 
-    if (!SCALEKIT_ENV_URL || !SCALEKIT_CLIENT_ID || !SCALEKIT_CLIENT_SECRET) {
+    if (!SCALEKIT_ENVIRONMENT_URL || !SCALEKIT_CLIENT_ID || !SCALEKIT_CLIENT_SECRET) {
       throw new Error(
-        'Missing SCALEKIT_ENV_URL / SCALEKIT_CLIENT_ID / SCALEKIT_CLIENT_SECRET — see .env.example'
+        'Missing SCALEKIT_ENVIRONMENT_URL / SCALEKIT_CLIENT_ID / SCALEKIT_CLIENT_SECRET — see .env.example'
       );
     }
 
     client = new ScalekitClient(
-      SCALEKIT_ENV_URL,
+      SCALEKIT_ENVIRONMENT_URL,
       SCALEKIT_CLIENT_ID,
       SCALEKIT_CLIENT_SECRET
     );
@@ -62,7 +62,7 @@ function normalizeTool(definition: unknown): DiscoveredTool | undefined {
   }
 
   // OpenAI-style: { type: "function", function: { name, description, parameters } }
-  // Scalekit AgentKit definitions commonly use `input_schema` (MCP-adjacent).
+  // Scalekit definitions commonly use `input_schema` (MCP-adjacent).
   const fn = def.function ?? def;
 
   const name = fn.name ?? def.name ?? def.tool_name ?? def.toolName;
@@ -78,7 +78,7 @@ function normalizeTool(definition: unknown): DiscoveredTool | undefined {
   return {
     name,
     description:
-      fn.description ?? def.description ?? `Scalekit AgentKit tool: ${name}`,
+      fn.description ?? def.description ?? `Scalekit tool: ${name}`,
     parameters:
       parameters && typeof parameters === 'object'
         ? (parameters as Record<string, unknown>)

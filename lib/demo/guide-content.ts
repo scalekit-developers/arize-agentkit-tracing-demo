@@ -88,7 +88,7 @@ export const SETUP_STEPS = [
   },
   {
     title: 'Paste Scalekit API credentials',
-    body: 'Dashboard → Developers → API credentials. Set SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, and SCALEKIT_CLIENT_SECRET.',
+    body: 'Dashboard → Developers → API credentials. Set SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, and SCALEKIT_CLIENT_SECRET.',
   },
   {
     title: 'Add GitHub, Gmail, and Slack',
@@ -109,7 +109,7 @@ export const SETUP_STEPS = [
 ] as const;
 
 export const SETUP_CHECKLIST = [
-  'SCALEKIT_ENV_URL',
+  'SCALEKIT_ENVIRONMENT_URL',
   'SCALEKIT_CLIENT_ID',
   'SCALEKIT_CLIENT_SECRET',
   'TEST_IDENTIFIER',
