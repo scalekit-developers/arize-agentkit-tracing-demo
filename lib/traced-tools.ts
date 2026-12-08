@@ -1,5 +1,5 @@
 /**
- * OpenTelemetry / OpenInference tracing for Scalekit AgentKit tool execution.
+ * OpenTelemetry / OpenInference tracing for Scalekit tool execution.
  *
  * ---------------------------------------------------------------------------
  * WHY THIS FILE EXISTS
@@ -175,7 +175,7 @@ export function tracedTools(
             OpenInferenceSpanKind.TOOL,
           [SemanticConventions.TOOL_NAME]: params.toolName,
           [SemanticConventions.TOOL_DESCRIPTION]:
-            spec?.description ?? `Scalekit AgentKit tool: ${params.toolName}`,
+            spec?.description ?? `Scalekit tool: ${params.toolName}`,
           [SemanticConventions.TOOL_PARAMETERS]: serialize(
             spec?.parameters ?? {}
           ),

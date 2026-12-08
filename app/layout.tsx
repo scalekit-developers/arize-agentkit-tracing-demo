@@ -12,7 +12,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'scalekit-arize-phoenix · tracing lab',
   description:
-    'Trace Scalekit AgentKit tool runs in Arize Phoenix. One prompt creates one AGENT / LLM / TOOL timeline.',
+    'Trace Scalekit tool runs in Arize Phoenix. One prompt creates one AGENT / LLM / TOOL timeline.',
 };
 
 export default function RootLayout({
